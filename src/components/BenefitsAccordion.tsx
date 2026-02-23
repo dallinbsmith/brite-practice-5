@@ -6,20 +6,43 @@ type BenefitsAccordionProps = {
 };
 
 export const BenefitsAccordion = ({ sections }: BenefitsAccordionProps) => {
-  // TODO: Create state to track which sections are expanded
-  // Hint: Consider using a Set or object to track multiple open sections
+  const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set());
+ 
 
-  // TODO: Create a function to toggle a section's expanded state
+  const toggleSection = (sectionId: string) => {
+    setExpandedSections(prev => {
+      const newSet = new Set(prev);
+      if (prev.has(sectionId)) {
+        newSet.delete(sectionId);
+      } else {
+        newSet.add(sectionId);
+      }
+      return newSet;
+    });
+  };
 
   return (
+    <aside className="benefits-accordion-container">
     <div className="benefits-accordion">
-      {/* TODO: Map over sections and render each one
-          - Clickable header with section title
-          - Expand/collapse indicator (arrow, +/-, chevron, etc.)
-          - Content area that shows/hides based on expanded state
-          - If section has subsections, render them inside the content area
-          - Subsections should also be expandable/collapsible
-      */}
+      {sections.map(section => (
+        <div key={section.id} className="benefits-section">
+          <button onClick={() => toggleSection(section.id)} className="benefits-section-title">
+            {section.title}
+            {expandedSections.has(section.id) ? "-" : "+"}
+          </button>
+          {expandedSections.has(section.id) && <div>{section.content}</div>}
+          {section.subsections && section.subsections.map(subsection => (
+            <div key={subsection.id} className="benefits-subsection">
+              <button onClick={() => toggleSection(subsection.id)} className="benefits-subsection-title">
+                {subsection.title}
+                {expandedSections.has(subsection.id) ? "-" : "+"}
+              </button>
+              {expandedSections.has(subsection.id) && <div>{subsection.content}</div>}
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
+      </aside>
   );
 };

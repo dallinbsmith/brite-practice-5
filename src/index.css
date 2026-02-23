@@ -1,1 +1,33 @@
 @import "tailwindcss";
+
+.benefits-accordion-container {
+  @apply w-full md:w-72 flex-shrink-0 sticky top-4 self-start;
+}
+
+.benefits-accordion {
+  @apply bg-white border border-gray-200 rounded-xl shadow-md p-4 flex flex-col gap-3;
+}
+
+.benefits-section {
+  @apply border border-gray-200 rounded-lg overflow-hidden bg-white;
+}
+
+.benefits-section-title {
+  @apply w-full flex justify-between items-center gap-2 text-left px-4 py-3 text-sm font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 border-b border-gray-200 transition-colors cursor-pointer;
+}
+
+.benefits-section > .benefits-section-title + div {
+  @apply px-4 py-3 text-sm text-gray-600 leading-relaxed border-t border-gray-100;
+}
+
+.benefits-subsection {
+  @apply border-t border-gray-100 bg-gray-50/50;
+}
+
+.benefits-subsection-title {
+  @apply w-full flex justify-between items-center gap-2 text-left px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-100/80 transition-colors cursor-pointer;
+}
+
+.benefits-subsection > div {
+  @apply px-4 py-2.5 pl-5 text-sm text-gray-600 leading-relaxed border-t border-gray-100;
+}
